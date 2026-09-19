@@ -514,6 +514,9 @@ body.faq-only #panel-transportation { display: none !important; }
 body.faq-only .page-body { padding-top: 0.5rem; }
 
 @media (max-width: 580px) {
+  .tab-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tab-btn { width: 100%; min-width: 0; padding: 8px; white-space: normal; text-align: center; }
+  .tab-bar > .tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .form-grid, .form-grid.three { grid-template-columns: 1fr; }
   .card-title { font-size: 15px; }
   .card-meta-item { font-size: 13px; }
@@ -778,7 +781,39 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
 const HOSTED_URL = window.location.href.split('?')[0];
 
 const DAYS = ['Friday, September 25','Saturday, September 26','Sunday, September 27'];
+const EVENT_DAY_DATES = Object.freeze({
+  'Friday, September 25': '2026-09-25',
+  'Saturday, September 26': '2026-09-26',
+  'Sunday, September 27': '2026-09-27',
+});
 const REUNION_CLASSES = ['2016','2021','2026'];
+
+function easternNowParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return {
+    dateKey: values.year + '-' + values.month + '-' + values.day,
+    minutes: Number(values.hour) * 60 + Number(values.minute),
+  };
+}
+
+function eventIsCurrentOrUpcoming(event, now = easternNowParts()) {
+  const eventDate = EVENT_DAY_DATES[event.date];
+  if (!eventDate) return true;
+  if (eventDate > now.dateKey) return true;
+  if (eventDate < now.dateKey) return false;
+  const endMinutes = timeToMinutes(event.end);
+  return endMinutes < 0 || endMinutes === 9999 || endMinutes >= now.minutes;
+}
+
+function availableScheduleDays(now = easternNowParts()) {
+  return DAYS.filter(day => events.some(event =>
+    event.date === day && eventIsCurrentOrUpcoming(event, now)
+  ));
+}
 const ALL_CLASS_TAGS  = ['Campus-Wide'];
 
 const CAT = {
@@ -811,7 +846,8 @@ let activeCat   = 'all';
 let nextId = 12;
 
 const WORKER_URL = 'https://aw26schedule.tmeeker.workers.dev/';
-const BOARD_ID_PARAM = new URLSearchParams(window.location.search).get('board') || 'YAW_BOARD_ID';
+const BOARD_ID = '18414315770';
+const BOARD_ID_PARAM = new URLSearchParams(window.location.search).get('board') || BOARD_ID;
 
 function getParam(k) { return new URLSearchParams(window.location.search).get(k); }
 
@@ -1015,7 +1051,7 @@ async function init() {
   // Try to load from Monday via Worker
   showLoadingState();
   try {
-    const res = await fetch(WORKER_URL + '?board=' + (new URLSearchParams(window.location.search).get('board') || 'YAW_BOARD_ID'));
+    const res = await fetch(WORKER_URL + '?board=' + BOARD_ID_PARAM);
     if (!res.ok) throw new Error('Worker returned ' + res.status);
     const json = await res.json();
     const fetched = parseMonday(json.data || json);
@@ -1030,18 +1066,23 @@ async function init() {
     console.warn('Could not reach Monday Worker, using local data:', err.message);
   }
 
-  render();
+  refreshTimeFilteredView();
   loadFaqs();
   if (embedParam === 'faq' || getParam('tab') === 'faq') switchTab('faq');
+  if (embedParam || getParam('public') === '1') {
+    window.setInterval(refreshTimeFilteredView, 60 * 1000);
+  }
 }
 
 /* ── PILLS ── */
 function buildDayPills() {
   const c = document.getElementById('dayPills');
   c.innerHTML = '';
-  const allBtn = mkPill('All days', activeDay === 'all', 'p-all-active', () => setDay('all'));
+  const visibleDays = availableScheduleDays();
+  const allLabel = visibleDays.length < DAYS.length ? 'All remaining events' : 'All days';
+  const allBtn = mkPill(allLabel, activeDay === 'all', 'p-all-active', () => setDay('all'));
   c.appendChild(allBtn);
-  DAYS.forEach(d => {
+  visibleDays.forEach(d => {
     const btn = mkPill(d, activeDay === d, 'p-day-active', () => setDay(d));
     c.appendChild(btn);
   });
@@ -1101,9 +1142,10 @@ function setCat(cat) {
 }
 
 /* ── FILTER ── */
-function visibleEvents() {
+function visibleEvents(now = easternNowParts()) {
   return events.filter(e => {
-    const dayOk = activeDay === 'all' || e.date === activeDay;
+    const dayOk = eventIsCurrentOrUpcoming(e, now)
+      && (activeDay === 'all' || e.date === activeDay);
     const catOk = activeCat === 'all'
       || (activeCat === 'family' ? e.family || e.cat === 'family' : e.cat === activeCat);
     let classOk;
@@ -1114,6 +1156,18 @@ function visibleEvents() {
     }
     return dayOk && catOk && classOk;
   });
+}
+
+function refreshTimeFilteredView() {
+  const availableDays = availableScheduleDays();
+  if (activeDay !== 'all' && !availableDays.includes(activeDay)) {
+    activeDay = 'all';
+    const url = new URL(window.location.href);
+    url.searchParams.set('day', 'all');
+    window.history.replaceState({}, '', url);
+  }
+  buildDayPills();
+  render();
 }
 
 /* ── TIME SORT ── */
