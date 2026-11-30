@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W&amp;L Athletics Hall of Fame 2027 | Schedule and FAQs</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #082b5e;
+  --blue: #1764a0;
+  --ink: #213954;
+  --edge: #cbd9e8;
+  --pale: #edf5fc;
+  --gold: #ffe28a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f8fc; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+header { background: var(--navy); color: white; padding: clamp(2rem, 6vw, 4rem) 1rem; border-bottom: .25rem solid var(--gold); }
+header > div, main { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+header p { margin: .35rem 0 0; }
+h1 { max-width: 21ch; margin: 0; font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; }
+main { padding-block: 1.6rem 3rem; }
+nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.4rem; }
+nav a { padding: .45rem 1rem; border-radius: 2rem; border: 1px solid var(--edge); background: white; font-weight: 650; text-decoration: none; }
+nav a[aria-current] { background: var(--navy); border-color: var(--navy); color: white; }
+a { color: var(--blue); text-underline-offset: .15em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+h2, h3, h4 { color: var(--navy); line-height: 1.2; }
+h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+h3 { margin: 1.5rem 0 .65rem; padding-bottom: .4rem; border-bottom: 2px solid var(--gold); }
+h4, .meta, article p { margin: 0; }
+.meta, article p { margin-top: .4rem; }
+.meta { font-size: .92rem; font-weight: 650; }
+article, details, .notice { background: white; border: 1px solid var(--edge); border-radius: .65rem; margin: 0 0 .55rem; }
+article, .notice { padding: .9rem 1rem; }
+article[data-category="featured"] { border-inline-start: .3rem solid var(--blue); }
+article[data-category="sport"] { border-inline-start: .3rem solid var(--navy); }
+summary { cursor: pointer; padding: .8rem 1rem; color: var(--navy); font-weight: 650; }
+summary:hover, details[open] summary { background: var(--pale); border-radius: .65rem; }
+.answer { padding: .15rem 1rem .45rem; }
+.answer p { white-space: pre-line; }
+.embed header, .faq-embed header, .faq-embed nav { display: none; }
+.embed, .faq-embed { background: transparent; }
+.embed main, .faq-embed main { padding-top: .65rem; }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>W&amp;L Athletics Hall of Fame</h1>
+  <p>September 24–25, 2027 · Lexington, Virginia</p>
+</div></header>
+<main>
+  <nav aria-label="Hall of Fame information">
+    <a href="#schedule" id="schedule-link">Schedule</a>
+    <a href="#faq" id="faq-link">FAQs</a>
+  </nav>
+  <section id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Schedule</h2>
+    <div id="schedule-content" aria-live="polite"><p class="notice">Loading schedule…</p></div>
+  </section>
+  <section id="faq" aria-labelledby="faq-title" hidden>
+    <h2 id="faq-title">FAQs</h2>
+    <div id="faq-content" aria-live="polite"><p class="notice">Loading FAQs…</p></div>
+  </section>
+</main>
+<script>
+const feed = 'https://aw26schedule.tmeeker.workers.dev/';
+const scheduleBoard = '18442023402';
+const faqBoard = '18442023469';
+const scheduleColumns = {
+  date: 'text_mm9kbj9j', start: 'text_mm9k600x', end: 'text_mm9kxjae',
+  location: 'text_mm9kt1ng', category: 'dropdown_mm9khcd5', label: 'text_mm9k12nd',
+  description: 'long_text_mm9kd5h4', order: 'numeric_mm9kk305',
+};
+const faqColumns = { answer: 'long_text_mm9k6q0n', category: 'dropdown_mm9ke33d', order: 'numeric_mm9kf4qw' };
+const days = ['Friday, September 24', 'Saturday, September 25'];
+const faqCategories = ['Registration', 'Lodging', 'Parking and Check-In', 'Attire', 'Food and Beverage',
+  'Accessibility', 'Families', 'Pets', 'Campus Safety and Lost and Found', 'Weather',
+  'Internet and Facilities', 'Other Questions'];
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function rows(boardId, columns) {
+  const response = await fetch(feed + '?board=' + boardId);
+  if (!response.ok) throw new Error('Schedule feed unavailable');
+  const { data } = await response.json();
+  return data.boards[0].items_page.items.map(item => {
+    const values = new Map(item.column_values.map(column => [column.id, column.text ?? '']));
+    return {
+      name: item.name,
+      ...Object.fromEntries(Object.entries(columns).map(([name, id]) => [name, (values.get(id) ?? '').trim()])),
+    };
+  });
+}
+
+function appendCopy(parent, copy) {
+  const text = copy.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/(?:p|li)>/gi, '\n\n').replace(/<[^>]*>/g, '');
+  for (const paragraph of text.split(/\n\s*\n/)) {
+    if (!paragraph.trim()) continue;
+    const p = element('p');
+    let start = 0;
+    const richText = /\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:|tel:)[^\s)]+)\)|\*\*([^*\n]+)\*\*/gi;
+    for (const match of paragraph.matchAll(richText)) {
+      p.append(paragraph.slice(start, match.index));
+      if (match[3]) {
+        p.append(element('strong', match[3]));
+      } else {
+        const link = element('a', match[1]);
+        link.href = match[2];
+        p.append(link);
+      }
+      start = match.index + match[0].length;
+    }
+    p.append(paragraph.slice(start));
+    parent.append(p);
+  }
+}
+
+function timeValue(time) {
+  const match = /^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?$/i.exec(time);
+  return match ? (Number(match[1]) % 12 + (match[3].toLowerCase() === 'p' ? 12 : 0)) * 60 + Number(match[2] || 0) : Infinity;
+}
+
+const order = row => row.order === '' ? Infinity : Number(row.order);
+function grouped(container, entries, field, preferred, renderEntry) {
+  const groups = new Map();
+  for (const entry of entries) {
+    if (!groups.has(entry[field])) groups.set(entry[field], []);
+    groups.get(entry[field]).push(entry);
+  }
+  for (const key of new Set([...preferred, ...groups.keys()])) {
+    if (!groups.has(key)) continue;
+    if (key) container.append(element('h3', key));
+    for (const entry of groups.get(key)) container.append(renderEntry(entry));
+  }
+}
+
+function scheduleCard(event) {
+  const card = element('article');
+  card.dataset.category = event.category.toLowerCase();
+  card.append(element('h4', event.name));
+  const time = [event.start, event.end].filter(Boolean).join('–');
+  const meta = [time, event.location, event.label].filter(Boolean).join(' · ');
+  if (meta) card.append(element('p', meta, 'meta'));
+  appendCopy(card, event.description);
+  return card;
+}
+
+function faqCard(faq) {
+  const card = element('details');
+  const answer = element('div', '', 'answer');
+  appendCopy(answer, faq.answer);
+  card.append(element('summary', faq.name), answer);
+  return card;
+}
+
+async function loadPanel(id, board, columns, render, empty) {
+  const container = document.getElementById(id + '-content');
+  try {
+    const entries = await rows(board, columns);
+    container.replaceChildren();
+    if (entries.length) render(container, entries);
+    else container.append(element('p', empty, 'notice'));
+  } catch {
+    container.replaceChildren(element('p', 'Information is temporarily unavailable. Please try again later.', 'notice'));
+  }
+}
+
+const params = new URLSearchParams(location.search);
+const embed = params.get('embed');
+if (embed === '1') document.body.classList.add('embed');
+if (embed === 'faq') document.body.classList.add('faq-embed');
+
+function showPanel() {
+  const active = embed === 'faq' || location.hash === '#faq' || (!location.hash && params.get('tab') === 'faq') ? 'faq' : 'schedule';
+  for (const id of ['schedule', 'faq']) {
+    document.getElementById(id).hidden = id !== active;
+    const link = document.getElementById(id + '-link');
+    if (id === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', showPanel);
+showPanel();
+if (embed !== 'faq') {
+  loadPanel('schedule', scheduleBoard, scheduleColumns, (container, entries) => {
+    entries.sort((a, b) => timeValue(a.start) - timeValue(b.start) || order(a) - order(b));
+    grouped(container, entries, 'date', days, scheduleCard);
+  }, 'Schedule information coming soon.');
+}
+loadPanel('faq', faqBoard, faqColumns, (container, entries) => {
+  entries.sort((a, b) => order(a) - order(b));
+  grouped(container, entries, 'category', faqCategories, faqCard);
+}, 'FAQ information coming soon.');
+</script>
+</body>
+</html>
