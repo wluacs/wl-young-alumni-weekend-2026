@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>W&L Schedule Admin</title>
+<title>W&amp;L Alumni and Career Services Schedule Admin</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -96,6 +96,9 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); min-
 .schedule-card .sc-name { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
 .schedule-card .sc-dates { font-size: 13px; opacity: 0.7; }
 .schedule-card .sc-count { font-size: 12px; margin-top: 6px; opacity: 0.6; }
+.sc-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px; }
+.sc-links a { color: inherit; font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.sc-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .schedule-card.active .sc-dates,
 .schedule-card.active .sc-count { opacity: 0.65; }
 
@@ -388,8 +391,7 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); min-
 <!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
-    <div class="login-logo"><strong>W&L</strong> Alumni Engagement</div>
-    <div class="login-sub">Schedule Administration</div>
+    <div class="login-logo">W&amp;L Alumni and Career Services Schedule Admin</div>
     <input type="password" id="pwInput" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" />
     <button class="login-btn" onclick="doLogin()">Sign in</button>
     <div class="login-error" id="loginErr">Incorrect password. Try again.</div>
@@ -399,7 +401,7 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); min-
 <!-- APP -->
 <div id="app">
   <div class="topbar">
-    <div class="topbar-title"><strong>W&L</strong> Schedule Admin</div>
+    <div class="topbar-title">W&amp;L Alumni and Career Services Schedule Admin</div>
     <span class="topbar-badge" id="topBadge">No schedule selected</span>
     <button class="logout-btn" onclick="doLogout()">Sign out</button>
   </div>
@@ -414,21 +416,31 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); min-
           <div class="sc-name">Alumni Weekend 2027</div>
           <div class="sc-dates">April 29 – May 2, 2027</div>
           <div class="sc-count" id="aw27-count">—</div>
+          <div class="sc-links" onclick="event.stopPropagation()"><a href="https://wlu-acs.monday.com/boards/18430936339" target="_blank" rel="noopener" aria-label="Schedule board for Alumni Weekend 2027">Schedule board</a><a href="https://wlu-acs.monday.com/boards/18430936354" target="_blank" rel="noopener" aria-label="FAQ board for Alumni Weekend 2027">FAQ board</a></div>
         </div>
         <div class="schedule-card" onclick="selectSchedule('baw27')">
           <div class="sc-name">Black Alumni Weekend 2027</div>
           <div class="sc-dates">April 2–3, 2027</div>
           <div class="sc-count" id="baw27-count">—</div>
+          <div class="sc-links" onclick="event.stopPropagation()"><a href="https://wlu-acs.monday.com/boards/18431014370" target="_blank" rel="noopener" aria-label="Schedule board for Black Alumni Weekend 2027">Schedule board</a><a href="https://wlu-acs.monday.com/boards/18431014385" target="_blank" rel="noopener" aria-label="FAQ board for Black Alumni Weekend 2027">FAQ board</a></div>
         </div>
         <div class="schedule-card" onclick="selectSchedule('yaw26')">
           <div class="sc-name">Young Alumni Weekend 2026</div>
           <div class="sc-dates">September 25–27, 2026</div>
           <div class="sc-count" id="yaw26-count">—</div>
+          <div class="sc-links" onclick="event.stopPropagation()"><a href="https://wlu-acs.monday.com/boards/18414315770" target="_blank" rel="noopener" aria-label="Schedule board for Young Alumni Weekend 2026">Schedule board</a><a href="https://wlu-acs.monday.com/boards/18430208241" target="_blank" rel="noopener" aria-label="FAQ board for Young Alumni Weekend 2026">FAQ board</a></div>
         </div>
         <div class="schedule-card" onclick="selectSchedule('fsf26')">
           <div class="sc-name">Five-Star Festival 2026</div>
           <div class="sc-dates">September 18–19, 2026</div>
           <div class="sc-count" id="fsf26-count">—</div>
+          <div class="sc-links" onclick="event.stopPropagation()"><a href="https://wlu-acs.monday.com/boards/18414321921" target="_blank" rel="noopener" aria-label="Schedule board for Five-Star Festival 2026">Schedule board</a><a href="https://wlu-acs.monday.com/boards/18430208260" target="_blank" rel="noopener" aria-label="FAQ board for Five-Star Festival 2026">FAQ board</a></div>
+        </div>
+        <div class="schedule-card" onclick="selectSchedule('hof27')">
+          <div class="sc-name">Hall of Fame 2027</div>
+          <div class="sc-dates">September 24–25, 2027</div>
+          <div class="sc-count" id="hof27-count">—</div>
+          <div class="sc-links" onclick="event.stopPropagation()"><a href="https://wlu-acs.monday.com/boards/18442023402" target="_blank" rel="noopener" aria-label="Schedule board for Hall of Fame 2027">Schedule board</a><a href="https://wlu-acs.monday.com/boards/18442023469" target="_blank" rel="noopener" aria-label="FAQ board for Hall of Fame 2027">FAQ board</a></div>
         </div>
       </div>
     </div>
@@ -566,7 +578,7 @@ const SCHEDULES = {
     faqBoardId: '18430936354',
     faqCols: { answer: 'long_text_mm768e5e', order: 'numeric_mm76x2v3', cat: 'dropdown_mm767kjg' },
     faqCategories: ['Registration','Lodging','Transportation and Parking','Food and Beverage','Attire','Accessibility','Families','Pets','Campus Safety','Weather','Internet and Facilities'],
-    days:    ['Thursday, April 29','Friday, April 30','Saturday, May 1','Sunday, May 2'],
+    days:    ['Weekend Activities','Thursday, April 29','Friday, April 30','Saturday, May 1','Sunday, May 2'],
     cols: {
       date:     'text_mm768wb8',
       start:    'text_mm76359c',
@@ -637,8 +649,30 @@ const SCHEDULES = {
       sub:      'text_mm3jrx8t',
       desc:     'long_text_mm3j8ery',
     }
+  },
+  hof27: {
+    name: 'Hall of Fame 2027',
+    boardId: '18442023402',
+    url: 'https://wluacs.github.io/wl-young-alumni-weekend-2026/wl-hall-of-fame-2027.html',
+    classes: [],
+    categories: ['featured','sport','other'],
+    faqBoardId: '18442023469',
+    faqCols: { answer: 'long_text_mm9k6q0n', order: 'numeric_mm9kf4qw', cat: 'dropdown_mm9ke33d' },
+    faqCategories: ['Registration','Lodging','Parking and Check-In','Attire','Food and Beverage','Accessibility','Families','Pets','Campus Safety and Lost and Found','Weather','Internet and Facilities','Other Questions'],
+    days: ['Friday, September 24','Saturday, September 25'],
+    cols: {
+      date: 'text_mm9kbj9j',
+      start: 'text_mm9k600x',
+      end: 'text_mm9kxjae',
+      location: 'text_mm9kt1ng',
+      cat: 'dropdown_mm9khcd5',
+      sub: 'text_mm9k12nd',
+      desc: 'long_text_mm9kd5h4',
+    }
   }
 };
+
+const DEFAULT_EVENT_CATEGORIES = ['featured','class','affinity','fitness','sport','other','family'];
 
 let currentSchedule = null;
 let currentEvents   = [];
@@ -682,6 +716,8 @@ function selectSchedule(key) {
   // Populate date dropdown
   const sel = document.getElementById('af-date');
   sel.innerHTML = sch.days.map(d => `<option value="${d}">${d}</option>`).join('');
+  const categorySelect = document.getElementById('af-cat');
+  categorySelect.replaceChildren(...eventCategories(sch).map(key => new Option(catLabel(key), key)));
   hideAddForm();
   document.getElementById('shareWrap').classList.remove('open');
   setMode('events');
@@ -924,10 +960,10 @@ async function saveFaq(id) {
   btn.innerHTML = '<span class="spinner"></span> Saving…';
 
   const cat = document.getElementById('fe-cat-' + id).value;
-  const colVals = { [sch.faqCols.answer]: a, [sch.faqCols.order]: order, [sch.faqCols.cat]: cat };
-  const colValsJson = JSON.stringify(colVals).replace(/"/g, '\\"');
+  const colVals = { [sch.faqCols.answer]: a, [sch.faqCols.order]: order, [sch.faqCols.cat]: sch.categories ? { labels: cat ? [cat] : [] } : cat };
+  const colValsJson = JSON.stringify(JSON.stringify(colVals));
   const mutation = `mutation {
-    change_multiple_column_values(board_id: ${sch.faqBoardId}, item_id: ${id}, column_values: "${colValsJson}") { id }
+    change_multiple_column_values(board_id: ${sch.faqBoardId}, item_id: ${id}, column_values: ${colValsJson}) { id }
     change_simple_column_value(board_id: ${sch.faqBoardId}, item_id: ${id}, column_id: "name", value: "${q.replace(/"/g,'\\"')}") { id }
   }`;
 
@@ -967,10 +1003,10 @@ async function addFaq() {
   btn.innerHTML = '<span class="spinner"></span> Adding…';
 
   const cat = document.getElementById('ff-cat').value;
-  const colVals = { [sch.faqCols.answer]: a, [sch.faqCols.order]: order, [sch.faqCols.cat]: cat };
-  const colValsJson = JSON.stringify(colVals).replace(/"/g, '\\"');
+  const colVals = { [sch.faqCols.answer]: a, [sch.faqCols.order]: order, [sch.faqCols.cat]: sch.categories ? { labels: cat ? [cat] : [] } : cat };
+  const colValsJson = JSON.stringify(JSON.stringify(colVals));
   const mutation = `mutation {
-    create_item(board_id: ${sch.faqBoardId}, item_name: "${q.replace(/"/g,'\\"')}", column_values: "${colValsJson}") { id }
+    create_item(board_id: ${sch.faqBoardId}, item_name: "${q.replace(/"/g,'\\"')}", column_values: ${colValsJson}) { id }
   }`;
 
   try {
@@ -1206,9 +1242,13 @@ function renderRow(e) {
   </div>`;
 }
 
+function eventCategories(schedule) {
+  return schedule.categories || DEFAULT_EVENT_CATEGORIES;
+}
+
 function buildEditForm(e) {
   const sch = SCHEDULES[currentSchedule];
-  const catOpts = ['featured','class','affinity','fitness','sport','other','family']
+  const catOpts = eventCategories(sch)
     .map(k => `<option value="${k}" ${e.cat===k?'selected':''}>${catLabel(k)}</option>`).join('');
   const dateOpts = sch.days
     .map(d => `<option value="${d}" ${e.date===d?'selected':''}>${d}</option>`).join('');
@@ -1264,7 +1304,7 @@ async function saveEdit(id) {
     [sch.cols.start]:    document.getElementById('ef-start-'+id).value.trim(),
     [sch.cols.end]:      document.getElementById('ef-end-'+id).value.trim(),
     [sch.cols.location]: document.getElementById('ef-loc-'+id).value.trim(),
-    [sch.cols.cat]:      document.getElementById('ef-cat-'+id).value,
+    [sch.cols.cat]:      sch.categories ? { labels: [document.getElementById('ef-cat-'+id).value] } : document.getElementById('ef-cat-'+id).value,
     [sch.cols.sub]:      document.getElementById('ef-sub-'+id).value.trim(),
     [sch.cols.desc]:     document.getElementById('ef-desc-'+id).value.trim(),
   };
@@ -1272,12 +1312,12 @@ async function saveEdit(id) {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> Saving…';
 
-  const colValsJson = JSON.stringify(colVals).replace(/"/g, '\\"');
+  const colValsJson = JSON.stringify(JSON.stringify(colVals));
   const mutation = `mutation {
     change_multiple_column_values(
       board_id: ${sch.boardId},
       item_id: ${id},
-      column_values: "${colValsJson}"
+      column_values: ${colValsJson}
     ) { id }
     change_simple_column_value(
       board_id: ${sch.boardId},
@@ -1333,22 +1373,22 @@ async function addEvent() {
     [sch.cols.start]:    start,
     [sch.cols.end]:      document.getElementById('af-end').value.trim(),
     [sch.cols.location]: document.getElementById('af-location').value.trim(),
-    [sch.cols.cat]:      document.getElementById('af-cat').value,
+    [sch.cols.cat]:      sch.categories ? { labels: [document.getElementById('af-cat').value] } : document.getElementById('af-cat').value,
     [sch.cols.sub]:      document.getElementById('af-sub').value.trim(),
     [sch.cols.desc]:     document.getElementById('af-desc').value.trim(),
-    [sch.cols.classes]:  'Campus-Wide',
+    ...(sch.cols.classes ? { [sch.cols.classes]: 'Campus-Wide' } : {}),
   };
 
   const btn = document.getElementById('addSaveBtn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> Adding…';
 
-  const colValsJson = JSON.stringify(colVals).replace(/"/g, '\\"');
+  const colValsJson = JSON.stringify(JSON.stringify(colVals));
   const mutation = `mutation {
     create_item(
       board_id: ${sch.boardId},
       item_name: "${title.replace(/"/g,'\\"')}",
-      column_values: "${colValsJson}"
+      column_values: ${colValsJson}
     ) { id }
   }`;
 
