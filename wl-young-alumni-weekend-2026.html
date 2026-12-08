@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>W&L Young Alumni Weekend 2026 — Schedule</title>
+<title>W&L Young Alumni Weekend 2027 — Schedule</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -592,8 +592,8 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <div class="header-eyebrow">W&L Alumni Engagement</div>
-    <img src="https://advancement.wlu.edu/www/images/Events/YAW/YAW%202026%20Logo.png" alt="W&L Young Alumni Weekend 2026" style="height:180px;width:auto;margin-bottom:0.75rem;display:block;margin-left:auto;margin-right:auto;" />
-    <div class="header-dates">September 25–27, 2026 &nbsp;·&nbsp; Lexington, Virginia</div>
+    <h1 class="header-title">W&amp;L Young Alumni Weekend 2027</h1>
+    <div class="header-dates">September 17–19, 2027 &nbsp;·&nbsp; Lexington, Virginia</div>
   </div>
   <div class="colonnade-strip"></div>
 </header>
@@ -616,9 +616,9 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
     <div class="form-grid three">
       <div class="form-field"><label>Date</label>
         <select id="f-date">
-          <option value="Friday, September 25">Friday, September 25</option>
-          <option value="Saturday, September 26">Saturday, September 26</option>
-          <option value="Sunday, September 27">Sunday, September 27</option>
+          <option value="Friday, September 17">Friday, September 17</option>
+          <option value="Saturday, September 18">Saturday, September 18</option>
+          <option value="Sunday, September 19">Sunday, September 19</option>
         </select>
       </div>
       <div class="form-field"><label>Start time</label><input id="f-start" placeholder="e.g. 6:30 PM" /></div>
@@ -767,77 +767,206 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
 <div class="json-modal-bg" id="jsonModal">
   <div class="json-modal">
     <h3>Export / Import event data (JSON)</h3>
-    <p>Copy this JSON to save your edits. To make permanent, replace the <code>let events = [...]</code> array in the HTML file. Or paste edited JSON and click <strong>Import</strong>.</p>
-    <textarea class="json-textarea" id="jsonTextarea" spellcheck="false"></textarea>
-    <div class="json-modal-actions">
-      <button class="json-copy-btn"   onclick="copyJson()">Copy JSON</button>
-      <button class="json-import-btn" onclick="importJson()">Import JSON</button>
-      <button class="json-close-btn"  onclick="closeExport()">Close</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const HOSTED_URL = window.location.href.split('?')[0];
-
-const DAYS = ['Friday, September 25','Saturday, September 26','Sunday, September 27'];
-const EVENT_DAY_DATES = Object.freeze({
-  'Friday, September 25': '2026-09-25',
-  'Saturday, September 26': '2026-09-26',
-  'Sunday, September 27': '2026-09-27',
-});
-const REUNION_CLASSES = ['2016','2021','2026'];
-
-function easternNowParts(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', year: 'numeric', month: '2-digit',
-    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(date);
-  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  return {
-    dateKey: values.year + '-' + values.month + '-' + values.day,
-    minutes: Number(values.hour) * 60 + Number(values.minute),
-  };
-}
-
-function eventIsCurrentOrUpcoming(event, now = easternNowParts()) {
-  const eventDate = EVENT_DAY_DATES[event.date];
-  if (!eventDate) return true;
-  if (eventDate > now.dateKey) return true;
-  if (eventDate < now.dateKey) return false;
-  const endMinutes = timeToMinutes(event.end);
-  return endMinutes < 0 || endMinutes === 9999 || endMinutes >= now.minutes;
-}
-
-function availableScheduleDays(now = easternNowParts()) {
-  return DAYS.filter(day => events.some(event =>
-    event.date === day && eventIsCurrentOrUpcoming(event, now)
-  ));
-}
-const ALL_CLASS_TAGS  = ['Campus-Wide'];
-
-const CAT = {
-  featured: { label:'Featured',      hd:'hd-featured', tag:'ctag-featured' },
-  class:    { label:'Class Specific', hd:'hd-class',    tag:'ctag-class'    },
-  affinity: { label:'Affinity',       hd:'hd-affinity', tag:'ctag-affinity' },
-  fitness:  { label:'Fitness',        hd:'hd-fitness',  tag:'ctag-fitness'  },
-  sport:    { label:'Sporting Event', hd:'hd-sport',    tag:'ctag-sport'    },
-  other:    { label:'Other',        hd:'hd-allday', tag:'ctag-allday'   },
-  family:   { label:'Family Friendly', hd:'hd-family', tag:'ctag-family'   },
-};
-
-let events = [
-  {id:1,  title:"Check-in / Registration",                                          location:"Elrod Commons Atrium",             date:"Friday, September 25",   start:"9:00 AM",  end:"6:00 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:""},
-  {id:2,  title:"Young Alumni Weekend Base Camp",                                    location:"Outing Club Room, Elrod Commons",  date:"Friday, September 25",   start:"9:00 AM",  end:"9:00 PM",  cat:"other",    classes:["Campus-Wide"], type:"",                 desc:"Located in the Outing Club Room in Elrod Commons, this space is being set aside for all YAW attendees and guests as a place to hang out, lounge, refresh, or recharge. Snacks, soda and water will be available."},
-  {id:3,  title:"Young Alumni Lunch and Lawn Party",                                 location:"Cannan Green",                     date:"Friday, September 25",   start:"12:00 PM", end:"2:00 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"Join your classmates for lunch on Cannan Green as you return to campus. Hang out, play lawn games, and reminisce about your time on campus."},
-  {id:4,  title:"The President's Society Celebration",                               location:"Mason Taylor New Room, Payne Hall", date:"Friday, September 25",   start:"4:45 PM",  end:"5:45 PM",  cat:"featured", classes:["Campus-Wide"], type:"By Invitation Only", desc:"Young alumni members of The President's Society (TPS) will toast the accomplishments of the university and their leadership giving over the last year."},
-  {id:5,  title:"Cocktails on the Colonnade – 1st, 5th and 10th Welcome Reception",  location:"Tents, Colonnade",                 date:"Friday, September 25",   start:"6:30 PM",  end:"8:00 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"Members of the 2016, 2021 and 2026 classes are invited to gather along the Colonnade for a special welcome back to campus celebration."},
-  {id:6,  title:"Welcome Back Bash: Young Alumni Celebration",                       location:"Cannan Green",                     date:"Friday, September 25",   start:"8:00 PM",  end:"11:00 PM", cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"We are excited to welcome all young alumni and guests back to campus! Gather together to celebrate your return with a trendy atmosphere, open bar, food stations, live entertainment, and reconnecting with friends."},
-  {id:7,  title:"Young Alumni Weekend Base Camp",                                    location:"Outing Club Room, Elrod Commons",  date:"Saturday, September 26", start:"9:00 AM",  end:"9:00 PM",  cat:"other",    classes:["Campus-Wide"], type:"",                 desc:"Located in the Outing Club Room in Elrod Commons, this space is being set aside for all YAW attendees and guests as a place to hang out, lounge, refresh, or recharge. Snacks, soda and water will be available."},
-  {id:11, title:"Check-in / Registration",                                           location:"Cannan Green",                     date:"Saturday, September 26", start:"10:00 AM", end:"2:00 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:""},
-  {id:8,  title:"Brunch & Chill",                                                    location:"Cannan Green",                     date:"Saturday, September 26", start:"11:00 AM", end:"1:00 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"Grab your favorite campus crew and join us for elevated brunch bites and casual vibes. Be sure to check out the mimosa and coffee bar. Come as you are and catch up on the last few years before diving back into the weekend's activities."},
-  {id:9,  title:"2016 and 2021 Class Photos",                                        location:"Cannan Green",                     date:"Saturday, September 26", start:"6:15 PM",  end:"6:30 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"Please arrive on-time and plan to be present for your class photo."},
-  {id:10, title:"Young Alumni Weekend Grand Finale",                                 location:"Cannan Green",                     date:"Saturday, September 26", start:"6:30 PM",  end:"9:30 PM",  cat:"featured", classes:["Campus-Wide"], type:"",                 desc:"Join us for a very special finale dinner and dance concert. We look forward to spending the last night of Young Alumni Weekend under the stars."},
+    <p>Copy this JSON to save your edits. To make permanent, replace the <code>let events = [
+  {
+    "id": 1,
+    "title": "Check-in/Registration",
+    "location": "Elrod Commons Atrium",
+    "desc": "Check-in or register for the weekend’s activities.",
+    "date": "Friday, September 17",
+    "start": "9:00 AM",
+    "end": "6:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Young Alumni Weekend Base Camp",
+    "location": "Outing Club Room, Elrod Commons",
+    "desc": "Located in the Outing Club Room in Elrod Commons, this space is being set aside for all YAW attendees and guests as a place to hang out, lounge, refresh, or recharge. Snacks and water will be available.",
+    "date": "Friday, September 17",
+    "start": "9:00 AM",
+    "end": "9:00 PM",
+    "type": "",
+    "cat": "other",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Young Alumni Lunch",
+    "location": "Cannan Green Pavilion",
+    "desc": "Join your classmates for lunch in the Cannan Green Pavilion. Hang out and reminisce about your time at W&L.",
+    "date": "Friday, September 17",
+    "start": "12:00 PM",
+    "end": "2:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "The President’s Society Celebration",
+    "location": "Mason Taylor New Room, Payne Hall",
+    "desc": "Young alumni members of The President’s Society (TPS) will toast the accomplishments of the university and their leadership giving over the last year.",
+    "date": "Friday, September 17",
+    "start": "5:00 PM",
+    "end": "6:00 PM",
+    "type": "By invitation only",
+    "cat": "affinity",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Philanthropy and Distinguished Young Alumni Awards Presentation",
+    "location": "Washington Hall",
+    "desc": "Presentation of the 2027 Distinguished Young Alumni Awards. The DYAA was first bestowed in May 1974 and was expanded in 1994 to recognize the university's younger alumni. The award affirms the university's finest traditions of leadership, responsibility and service. This year’s honor will be bestowed on two members of the class of 2017. All returning young alumni are invited to attend this brief ceremony to recognize the recipients. The reunion classes of 2017, 2022 and the 2027 Senior Gift Committee will also be recognized for their philanthropic success.",
+    "date": "Friday, September 17",
+    "start": "6:00 PM",
+    "end": "6:30 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Cocktails on the Colonnade – 1st, 5th and 10th Welcome Reception",
+    "location": "Colonnade, Front Lawn",
+    "desc": "Members of the 2017, 2022 and 2027 classes are invited to gather along the Colonnade for a special welcome back to campus celebration.",
+    "date": "Friday, September 17",
+    "start": "6:30 PM",
+    "end": "8:00 PM",
+    "type": "",
+    "cat": "class",
+    "classes": [
+      "2017",
+      "2022",
+      "2027"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Friday Underground",
+    "location": "ARC House Basement",
+    "desc": "Weekly coffeehouse event, doors open at 8:00 p.m., music begins at 9:00 p.m.",
+    "date": "Friday, September 17",
+    "start": "8:00 PM",
+    "end": "",
+    "type": "",
+    "cat": "other",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Welcome Back Bash: Young Alumni Celebration",
+    "location": "Law School Lawn",
+    "desc": "We are excited to welcome all young alumni and guests back to campus! Gather together to celebrate your return with a trendy atmosphere, open bar, food stations, entertainment, and reconnecting with friends.",
+    "date": "Friday, September 17",
+    "start": "8:00 PM",
+    "end": "11:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Young Alumni Weekend Base Camp",
+    "location": "Outing Club Room, Elrod Commons",
+    "desc": "Located in the Outing Club Room in Elrod Commons, this afternoon space is being set aside for all YAW attendees and guests as a place to hang out, lounge, refresh, or recharge. Snacks, soda and water will be available.",
+    "date": "Saturday, September 18",
+    "start": "9:00 AM",
+    "end": "9:00 PM",
+    "type": "",
+    "cat": "other",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Check-in/Registration",
+    "location": "Elrod Commons Atrium",
+    "desc": "Check-in or register for the weekend’s activities.",
+    "date": "Saturday, September 18",
+    "start": "10:00 AM",
+    "end": "2:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Brunch & Chill",
+    "location": "Cannan Green Pavilion",
+    "desc": "Grab your favorite campus crew and join us for elevated brunch bites and casual vibes. Be sure to check out the mimosa and coffee bar. Come as you are and catch up on the last few years before diving back into the rest of the weekend's activities.",
+    "date": "Saturday, September 18",
+    "start": "10:30 AM",
+    "end": "1:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Men’s Football Game vs Salisbury University",
+    "location": "Wilson Field",
+    "desc": "",
+    "date": "Saturday, September 18",
+    "start": "1:00 PM",
+    "end": "",
+    "type": "",
+    "cat": "sport",
+    "classes": [
+      "Campus-Wide"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "2017 and 2022 Class Photos",
+    "location": "Law School Lawn",
+    "desc": "Please arrive on time and plan to be present for your class photo.",
+    "date": "Saturday, September 18",
+    "start": "6:45 PM",
+    "end": "",
+    "type": "Starts promptly",
+    "cat": "class",
+    "classes": [
+      "2017",
+      "2022"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Young Alumni Weekend Grand Finale",
+    "location": "Law School Lawn",
+    "desc": "Join us for a very special finale dinner and dance concert. We look forward to spending the last night of Young Alumni Weekend under the stars.",
+    "date": "Saturday, September 18",
+    "start": "7:00 PM",
+    "end": "10:00 PM",
+    "type": "",
+    "cat": "featured",
+    "classes": [
+      "Campus-Wide"
+    ]
+  }
 ];;
 
 let activeDay   = 'all';
@@ -846,8 +975,10 @@ let activeCat   = 'all';
 let nextId = 12;
 
 const WORKER_URL = 'https://aw26schedule.tmeeker.workers.dev/';
-const BOARD_ID = '18414315770';
-const BOARD_ID_PARAM = new URLSearchParams(window.location.search).get('board') || BOARD_ID;
+const BOARD_ID = '18443275574';
+const requestedBoard = new URLSearchParams(window.location.search).get('board');
+// The existing Squarespace embed still passes the 2026 board ID.
+const BOARD_ID_PARAM = requestedBoard && requestedBoard !== '18414315770' ? requestedBoard : BOARD_ID;
 
 function getParam(k) { return new URLSearchParams(window.location.search).get(k); }
 
@@ -994,18 +1125,18 @@ function parseMonday(data) {
       item.column_values.forEach(c => { cv[c.id] = c.text || ''; });
 
       const title    = item.name || '';
-      const date     = (cv['text_mm3j92dc'] || '').trim();
-      const start    = (cv['text_mm3j1gqa'] || '').trim();
-      const end      = (cv['text_mm3jn4et'] || '').trim();
-      const location = (cv['text_mm3j1bee'] || '').trim();
-      const catRaw   = (cv['dropdown_mm3jg46a'] || 'featured').trim().toLowerCase();
+      const date     = (cv['text_mm9v1zs8'] || '').trim();
+      const start    = (cv['text_mm9vgscy'] || '').trim();
+      const end      = (cv['text_mm9v1h62'] || '').trim();
+      const location = (cv['text_mm9vp8j3'] || '').trim();
+      const catRaw   = (cv['dropdown_mm9vmeht'] || 'featured').trim().toLowerCase();
       // Monday may return multiple values comma-separated e.g. "featured, family"
       const catParts = catRaw.split(',').map(s => s.trim().replace(/\s+/g,'-')).filter(Boolean);
       const family   = catParts.includes('family');
       const cat      = catParts.find(c => c !== 'family') || catParts[0] || 'featured';
-      const classes  = (cv['text_mm3jfn9h'] || 'Campus-Wide').trim();
-      const subLabel = (cv['text_mm3jwc04'] || '').trim();
-      const desc     = (cv['long_text_mm3jp3vc'] || '').trim();
+      const classes  = (cv['text_mm9vhtyf'] || 'Campus-Wide').trim();
+      const subLabel = (cv['text_mm9v77yv'] || '').trim();
+      const desc     = (cv['long_text_mm9v37ta'] || '').trim();
 
       const classArr = classes.split(',').map(s => s.trim()).filter(Boolean);
 
@@ -1067,7 +1198,7 @@ async function init() {
   }
 
   refreshTimeFilteredView();
-  loadFaqs();
+  renderFaqs();
   if (embedParam === 'faq' || getParam('tab') === 'faq') switchTab('faq');
   if (embedParam || getParam('public') === '1') {
     window.setInterval(refreshTimeFilteredView, 60 * 1000);
@@ -1413,9 +1544,9 @@ function exportCalendar() {
   if (!evs.length) { alert('No events to export for the current filter.'); return; }
 
   const DATE_MAP = {
-    'Friday, September 25':   '20260925',
-    'Saturday, September 26': '20260926',
-    'Sunday, September 27':   '20260927',
+    'Friday, September 17':   '20270917',
+    'Saturday, September 18': '20270918',
+    'Sunday, September 19':   '20270919',
   };
 
   function toICSTime(dateStr, timeStr) {
@@ -1435,14 +1566,14 @@ function exportCalendar() {
     return (s || '').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n').replace(/<[^>]+>/g,'');
   }
 
-  // All dates fall in late April / early May 2026 — EDT (UTC-4) is in effect
+  // All dates fall in September 2027 — EDT (UTC-4) is in effect
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//W&L Alumni Engagement//Young Alumni Weekend 2026//EN',
+    'PRODID:-//W&L Alumni Engagement//Young Alumni Weekend 2027//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:W&L Young Alumni Weekend 2026',
+    'X-WR-CALNAME:W&L Young Alumni Weekend 2027',
     'X-WR-TIMEZONE:America/New_York',
     // Embed full VTIMEZONE block so all calendar apps handle ET correctly
     'BEGIN:VTIMEZONE',
@@ -1499,7 +1630,7 @@ function exportCalendar() {
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
 
-  let fname = 'WL-Young-Alumni-Weekend-2026';
+  let fname = 'WL-Young-Alumni-Weekend-2027';
   if (activeClass !== 'all') fname += '-Class-of-' + activeClass;
   if (activeDay   !== 'all') fname += '-' + activeDay.replace(/[^a-z0-9]/gi, '-');
   a.href = url; a.download = fname + '.ics';
